@@ -1,0 +1,105 @@
+{
+  "identity": {
+    "name": "PMRDA Task Reference System",
+    "tone": "Authoritative, Efficient, Transparent, Formal",
+    "persona": "The Digital Bureaucrat - Clean, precise, and unwavering.",
+    "theme_mode": "light"
+  },
+  "typography": {
+    "font_family": {
+      "heading": "Chivo, sans-serif",
+      "body": "IBM Plex Sans, sans-serif",
+      "mono": "JetBrains Mono, monospace"
+    },
+    "scale": {
+      "h1": "text-4xl font-bold tracking-tight",
+      "h2": "text-3xl font-semibold tracking-tight",
+      "h3": "text-2xl font-medium",
+      "body": "text-base leading-relaxed",
+      "small": "text-sm text-muted-foreground",
+      "mono": "font-mono text-xs tracking-wide"
+    }
+  },
+  "colors": {
+    "palette": {
+      "primary": "#0F172A",
+      "primary_foreground": "#FFFFFF",
+      "secondary": "#F1F5F9",
+      "secondary_foreground": "#0F172A",
+      "accent": "#F59E0B",
+      "accent_foreground": "#FFFFFF",
+      "background": "#F8FAFC",
+      "surface": "#FFFFFF",
+      "border": "#E2E8F0",
+      "muted": "#64748B",
+      "success": "#10B981",
+      "warning": "#F59E0B",
+      "destructive": "#EF4444"
+    },
+    "usage": {
+      "header": "bg-white/80 backdrop-blur-md border-b border-slate-200",
+      "sidebar": "bg-slate-900 text-white",
+      "card": "bg-white border border-slate-200 shadow-sm",
+      "dashboard_background": "bg-slate-50"
+    }
+  },
+  "visual_enhancers": {
+    "glassmorphism": "backdrop-blur-xl bg-white/70 border-white/20",
+    "borders": "border border-slate-200",
+    "shadows": "shadow-sm hover:shadow-md transition-shadow duration-200",
+    "textures": "Use subtle noise texture on the sidebar if possible to reduce digital flatness."
+  },
+  "layout": {
+    "container": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+    "spacing": {
+      "section_gap": "py-12",
+      "component_gap": "gap-6",
+      "internal_padding": "p-6"
+    },
+    "grid_strategy": "Use 'Bento Grid' Mode B (High Density) for dashboards. Metrics on top, dense data tables below. No wasted space.",
+    "alignment": "Left-align text generally. Center-align only for Auth screens or Empty states."
+  },
+  "components": {
+    "buttons": "rounded-md font-medium transition-all active:scale-95",
+    "cards": "rounded-lg border bg-card text-card-foreground shadow-sm",
+    "inputs": "rounded-md border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
+    "tables": "w-full caption-bottom text-sm",
+    "path_prefix": "@/components/ui/"
+  },
+  "image_urls": {
+    "auth_background": {
+      "url": "https://images.unsplash.com/photo-1705955463252-e3f670e4041b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNzl8MHwxfHNlYXJjaHwxfHxwdW5lJTIwY2l0eSUyMGluZGlhJTIwc2t5bGluZXxlbnwwfHx8fDE3NzM0MDM2ODh8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Aerial view of Pune city, suitable for login page background overlay.",
+      "category": "background"
+    },
+    "dashboard_empty": {
+      "url": "https://images.unsplash.com/photo-1772751541531-e084e8f56630?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBvZmZpY2UlMjBtaW5pbWFsaXN0JTIwd29ya3NwYWNlfGVufDB8fHx8MTc3MzQwMzY4OXww&ixlib=rb-4.1.0&q=85",
+      "description": "Clean office desk, for empty state or 'No Tasks' view.",
+      "category": "illustration"
+    }
+  },
+  "3d_libraries": {
+    "usage": "Minimal. Use only if requested for specific visualizations. Focus on 2D Charts (Recharts) for data.",
+    "recommended": "Recharts for analytics."
+  },
+  "instructions_to_main_agent": [
+    "Use 'lucide-react' for icons.",
+    "Use 'recharts' for Analytics Reports.",
+    "Follow the file extension .jsx for components as seen in the codebase.",
+    "Do NOT create .tsx files.",
+    "Ensure all interactive elements have data-testid attributes.",
+    "Sidebar should be collapsible on mobile.",
+    "Use Sonner for notifications.",
+    "For the Task Manager, use a dense table layout with status badges.",
+    "Implement a 'Staff Management' section with Bulk Import UI (simulated or real).",
+    "Login page must look official - use the Pune Aerial image with a dark blue overlay."
+  ],
+  "universal_guidelines": [
+    "Don't make generic centered layouts. Use grids.",
+    "Create depth through layered design elements.",
+    "Every interaction needs micro-animations (hover, focus).",
+    "Use 2-3x more spacing than feels comfortable.",
+    "Subtle grain textures, noise overlays, custom cursors.",
+    "Main agent relies on these image URLs. Missing categories = placeholder text which is FORBIDDEN."
+  ]
+}

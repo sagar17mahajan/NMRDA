@@ -1,0 +1,52 @@
+services:
+  mongodb:
+    image: mongo:6.0
+    container_name: pmrda-mongodb
+    restart: always
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - pmrda-network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: pmrda-backend
+    restart: always
+    ports:
+      - "8001:8001"
+    environment:
+      - MONGO_URL=mongodb://mongodb:27017
+      - DB_NAME=pmrda_database
+      - CORS_ORIGINS=*
+      - JWT_SECRET=your-super-secure-secret-key-change-this
+      - BACKEND_URL=https://yourdomain.com
+    depends_on:
+      - mongodb
+    volumes:
+      - ./backend/uploads:/app/uploads
+    networks:
+      - pmrda-network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: pmrda-frontend
+    restart: always
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - pmrda-network
+
+volumes:
+  mongodb_data:
+
+networks:
+  pmrda-network:
+    driver: bridge

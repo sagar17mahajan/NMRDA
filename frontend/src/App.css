@@ -1,0 +1,140 @@
+/* PMRDA Task Reference System - Additional Styles */
+
+/* Login page background */
+.login-bg {
+    background-image: url('https://images.unsplash.com/photo-1705955463252-e3f670e4041b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNzl8MHwxfHNlYXJjaHwxfHxwdW5lJTIwY2l0eSUyMGluZGlhJTIwc2t5bGluZXxlbnwwfHx8fDE3NzM0MDM2ODh8MA&ixlib=rb-4.1.0&q=85');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Sidebar styles */
+.sidebar {
+    background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+}
+
+.sidebar-item {
+    @apply flex items-center gap-3 px-4 py-3 text-slate-300 rounded-lg transition-all duration-200;
+}
+
+.sidebar-item:hover {
+    @apply bg-white/10 text-white;
+}
+
+.sidebar-item.active {
+    @apply bg-amber-500/20 text-amber-400 border-l-2 border-amber-400;
+}
+
+/* Dashboard cards */
+.stat-card {
+    @apply bg-white rounded-xl border border-slate-200 p-6 hover:shadow-lg transition-all duration-300;
+}
+
+.stat-card-icon {
+    @apply w-12 h-12 rounded-lg flex items-center justify-center;
+}
+
+/* Data table */
+.data-table {
+    @apply w-full text-sm;
+}
+
+.data-table th {
+    @apply px-4 py-3 text-left font-semibold text-slate-600 bg-slate-50 border-b border-slate-200;
+}
+
+.data-table td {
+    @apply px-4 py-3 border-b border-slate-100;
+}
+
+.data-table tr:hover td {
+    @apply bg-slate-50;
+}
+
+/* Form styles */
+.form-group {
+    @apply space-y-2;
+}
+
+.form-label {
+    @apply block text-sm font-medium text-slate-700;
+}
+
+/* Badge styles */
+.badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+}
+
+.badge-pending {
+    @apply bg-amber-100 text-amber-800;
+}
+
+.badge-completed {
+    @apply bg-emerald-100 text-emerald-800;
+}
+
+.badge-closed {
+    @apply bg-indigo-100 text-indigo-800;
+}
+
+/* Empty state */
+.empty-state {
+    @apply flex flex-col items-center justify-center py-12 text-center;
+}
+
+.empty-state-icon {
+    @apply w-16 h-16 text-slate-300 mb-4;
+}
+
+/* Loading spinner */
+.spinner {
+    @apply animate-spin rounded-full border-2 border-slate-200 border-t-primary;
+}
+
+/* Tooltip */
+.tooltip {
+    @apply absolute z-50 px-2 py-1 text-xs text-white bg-slate-900 rounded shadow-lg;
+}
+
+/* Modal overlay */
+.modal-overlay {
+    @apply fixed inset-0 bg-black/50 backdrop-blur-sm z-50;
+}
+
+/* Page transitions */
+.page-enter {
+    animation: pageEnter 0.3s ease-out;
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive sidebar */
+@media (max-width: 768px) {
+    .sidebar-mobile {
+        @apply fixed inset-y-0 left-0 z-40 w-64 transform -translate-x-full transition-transform duration-300;
+    }
+    
+    .sidebar-mobile.open {
+        @apply translate-x-0;
+    }
+}
+
+/* Print styles */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    
+    .print-only {
+        display: block !important;
+    }
+}
